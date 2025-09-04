@@ -1,62 +1,70 @@
 - variables:
-    - allowed_in_workshop : true
-    - noticed_progress: 0
-    - found_clues: 0
-    - got_materials: 0
+    - name: \"allowed_in_workshop\"
+      type: \"boolean\"
+      value: \"true\"
+    - name: \"noticed_progress\"
+      type: \"int\"
+      value: \"0\"
+    - name: \"found_clues\"
+      type: \"int\"
+      value: \"0\"
+    - name: \"got_materials\"
+      type: \"int\"
+      value: \"0\"
 
 - locations:
-    - id: "WORKSHOP"
-      name: "Workshop"
-      active: "allowed_in_workshop == true"
-      text: "This is the workshop"
+    - id: \"WORKSHOP\"
+      name: \"Workshop\"
+      active: \"allowed_in_workshop == true\"
+      text: \"This is the workshop\"
       clocks:
-        - id: "NOTICED"
-          active: "allowed_in_workshop"
+        - id: \"NOTICED\"
+          active: \"allowed_in_workshop\"
           segments: 8
-          name: "Noticed."
+          name: \"Noticed.\"
           cycle: 0
-          progress: 'noticed_progress'
+          progress: \"noticed_progress\"
           results:
-            - set: 'allowed_in_workshop'
-              value: 'false'
-        - id: "CLUES"
-          active: "found_clues < 5"
+            - set: \"allowed_in_workshop\"
+              value: \"false\"
+        - id: \"CLUES\"
+          active: \"found_clues < 5\"
           segments: 8
-          name: "Found clues."
+          name: \"Found clues.\"
           cycle: 0
-          progress: 'found_clues'
+          progress: \"found_clues\"
           results:
-            - set: 'allowed_in_workshop'
-              value: 'false'
+            - set: \"allowed_in_workshop\"
+              value: \"false\"
       actions:
-        - id: "SEARCHING"
-          name: "Search for clues"
-          active: "allowed_in_workshop"
+        - id: \"SEARCHING\"
+          name: \"Search for clues\"
+          active: \"allowed_in_workshop\"
           requirements:
-            - name: "skill_investigate"
-              type: "boolean"
-              value: "true"
+            - name: \"skill_investigate\"
+              type: \"boolean\"
+              value: \"true\"
           results:
             - success:
-                - set: 'found_secret'
-                  value: 'found_secret+2'
+                - set: \"found_secret\"
+                  value: \"found_secret+2\"
             - mixed:
-                - set: 'found_secret'
-                  value: 'found_secret+1' 
-                - set: 'noticed_progress'
-                  value: 'noticed_progress+1'
+                - set: \"found_secret\"
+                  value: \"found_secret+1\" 
+                - set: \"noticed_progress\"
+                  value: \"noticed_progress+1\"
             - fail:
-                - set: 'noticed_progress'
-                  value: 'noticed_progress+2'
+                - set: \"noticed_progress\"
+                  value: \"noticed_progress+2\"
                   
-        - id: "RECYCLE"
-          name: "Recycle Trash"
-          active: "true"
+        - id: \"RECYCLE\"
+          name: \"Recycle Trash\"
+          active: \"true\"
           requirements:
-            - name: "trash"
-              type: "int"
-              value: "5"
+            - name: \"trash\"
+              type: \"int\"
+              value: \"5\"
           results:
             - success:
-                - set: 'got_materials'
-                  value: 'got_materials+2'
+                - set: \"got_materials\"
+                  value: \"got_materials+2\"
