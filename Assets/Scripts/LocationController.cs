@@ -11,6 +11,9 @@ public class LocationController : MonoBehaviour
         if(locationNameLabel.text != data.Name)
             locationNameLabel.text = data.Name;
         
+        if(locationNameLabel.enabled != data.ActiveEval) locationNameLabel.enabled = data.ActiveEval;
+
+        Debug.Log(data.Name + " | " + data.ActiveEval );
     }
         
 }

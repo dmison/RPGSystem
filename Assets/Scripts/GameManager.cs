@@ -29,7 +29,7 @@ Variables:
 Locations:
   - Id: 'WORKSHOP'
     Name: 'Workshop'
-    Active: 'allowed_in_workshop == true'
+    Active: 'true'
     Text: 'This is the workshop'
   - Id: 'LIBRARY'
     Name: 'Library'
@@ -39,6 +39,10 @@ Locations:
     Name: 'Town Square'
     Active: 'true'
     Text: 'This is the town square'
+  - Id: 'SCHOOL'
+    Name: 'School'
+    Active: 'false'
+    Text: 'This is the school'
 ";
     
       mechanicsManager = new MechanicsManager(yamlString);  
