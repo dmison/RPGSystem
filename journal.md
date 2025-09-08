@@ -64,6 +64,7 @@ Generate basic world of tiles based on locations & simple 3rd person controller.
 
 - [x] location prefab (floor & label, area collider)
 - [x] layout location prefabs in grid (square root round up)
-- [ ] 3rd person controller + capsule (movement code from HostileGrounds)
+- [x] 3rd person controller + capsule (movement code from HostileGrounds)
 - [ ] spawn player in location 0
 - [ ] location prefab collider should set game state of "player location to its ID"
+
