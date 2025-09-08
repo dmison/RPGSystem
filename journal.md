@@ -54,3 +54,16 @@ YAML: https://assetstore.unity.com/packages/tools/integration/yamldotnet-for-uni
 ## 3rd September
 
  - implement 
+
+## 8th September
+
+I have basic YAML parsing implemented with a tiny subset of the world model, 
+just the variables & locations, no actions or clocks.
+
+Generate basic world of tiles based on locations & simple 3rd person controller.
+
+- [ ] location prefab (floor & label, area collider)
+- [ ] layout location prefabs in grid (square root round up)
+- [ ] 3rd person controller + capsule (movement code from HostileGrounds)
+- [ ] spawn player in location 0
+- [ ] location prefab collider should set game state of "player location to its ID"
