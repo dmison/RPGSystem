@@ -1,70 +1,70 @@
-- variables:
-    - name: \"allowed_in_workshop\"
-      type: \"boolean\"
-      value: \"true\"
-    - name: \"noticed_progress\"
-      type: \"int\"
-      value: \"0\"
-    - name: \"found_clues\"
-      type: \"int\"
-      value: \"0\"
-    - name: \"got_materials\"
-      type: \"int\"
-      value: \"0\"
+Variables:
+  - Name: 'allowed_in_workshop'
+    Type: 'boolean'
+    Value: 'true'
+  - Name: 'noticed_Progress'
+    Type: 'int'
+    Value: '0'
+  - Name: 'found_clues'
+    Type: 'int'
+    Value: '0'
+  - Name: 'got_materials'
+    Type: 'int'
+    Value: '0'
 
-- locations:
-    - id: \"WORKSHOP\"
-      name: \"Workshop\"
-      active: \"allowed_in_workshop == true\"
-      text: \"This is the workshop\"
-      clocks:
-        - id: \"NOTICED\"
-          active: \"allowed_in_workshop\"
-          segments: 8
-          name: \"Noticed.\"
-          cycle: 0
-          progress: \"noticed_progress\"
-          results:
-            - set: \"allowed_in_workshop\"
-              value: \"false\"
-        - id: \"CLUES\"
-          active: \"found_clues < 5\"
-          segments: 8
-          name: \"Found clues.\"
-          cycle: 0
-          progress: \"found_clues\"
-          results:
-            - set: \"allowed_in_workshop\"
-              value: \"false\"
-      actions:
-        - id: \"SEARCHING\"
-          name: \"Search for clues\"
-          active: \"allowed_in_workshop\"
-          requirements:
-            - name: \"skill_investigate\"
-              type: \"boolean\"
-              value: \"true\"
-          results:
-            - success:
-                - set: \"found_secret\"
-                  value: \"found_secret+2\"
-            - mixed:
-                - set: \"found_secret\"
-                  value: \"found_secret+1\" 
-                - set: \"noticed_progress\"
-                  value: \"noticed_progress+1\"
-            - fail:
-                - set: \"noticed_progress\"
-                  value: \"noticed_progress+2\"
+Locations:
+  - Id: 'WORKSHOP'
+    Name: 'Workshop'
+    Active: 'allowed_in_workshop == true'
+    Text: 'This is the workshop'
+    Clocks:
+      - Id: 'NOTICED'
+        Active: 'allowed_in_workshop'
+        Segments: 8
+        Name: 'Noticed.'
+        Cycle: 0
+        Progress: 'noticed_Progress'
+        Results:
+          - Set: 'allowed_in_workshop'
+            Value: 'false'
+      - Id: 'CLUES'
+        Active: 'found_clues < 5'
+        Segments: 8
+        Name: 'Found clues.'
+        Cycle: 0
+        Progress: 'found_clues'
+        Results:
+          - Set: 'allowed_in_workshop'
+            Value: 'false'
+        Actions:
+        - id: 'SEARCHING'
+          Name: 'Search for clues'
+          Active: 'allowed_in_workshop'
+          Requirements:
+            - Name: 'skill_investigate'
+              Type: 'boolean'
+              Value: 'true'
+          Results:
+            - Success:
+                - Set: 'found_secret'
+                  Value: 'found_secret+2'
+            - Mixed:
+                - Set: 'found_secret'
+                  Value: 'found_secret+1' 
+                - Set: 'noticed_Progress'
+                  Value: 'noticed_Progress+1'
+            - Fail:
+                - Set: 'noticed_Progress'
+                  Value: 'noticed_Progress+2'
                   
-        - id: \"RECYCLE\"
-          name: \"Recycle Trash\"
-          active: \"true\"
-          requirements:
-            - name: \"trash\"
-              type: \"int\"
-              value: \"5\"
-          results:
-            - success:
-                - set: \"got_materials\"
-                  value: \"got_materials+2\"
+        - id: 'RECYCLE'
+          Name: 'ReCycle Trash'
+          Active: 'true'
+          Requirements:
+            - Name: 'trash'
+              Type: 'int'
+              Value: '5'
+          Results:
+            - Success:
+                - Set: 'got_materials'
+                  Value: 'got_materials+2'
