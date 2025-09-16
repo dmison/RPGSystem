@@ -301,11 +301,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2997185262740976032, guid: 0134a384d62fc46d690b70978048a0d8, type: 3}
       propertyPath: walkSpeed
-      value: 4
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2997185262740976032, guid: 0134a384d62fc46d690b70978048a0d8, type: 3}
       propertyPath: sprintSpeed
-      value: 8
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5126119150528577818, guid: 0134a384d62fc46d690b70978048a0d8, type: 3}
       propertyPath: m_TagString

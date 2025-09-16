@@ -12,38 +12,9 @@ public class GameManager : MonoBehaviour
     
     private void Start()
     {
-      string yamlString = @"
-Variables:
-  - Name: 'allowed_in_workshop'
-    Type: 'boolean'
-    Value: 'true'
-  - Name: 'noticed_Progress'
-    Type: 'int'
-    Value: '0'
-  - Name: 'found_clues'
-    Type: 'int'
-    Value: '0'
-  - Name: 'got_materials'
-    Type: 'int'
-    Value: '0'
-Locations:
-  - Id: 'WORKSHOP'
-    Name: 'Workshop'
-    Active: 'true'
-    Text: 'This is the workshop'
-  - Id: 'LIBRARY'
-    Name: 'Library'
-    Active: 'true'
-    Text: 'This is the library'
-  - Id: 'TOWNSQUARE'
-    Name: 'Town Square'
-    Active: 'true'
-    Text: 'This is the town square'
-  - Id: 'SCHOOL'
-    Name: 'School'
-    Active: 'false'
-    Text: 'This is the school'
-";
+      
+      TextAsset yamlAsset = Resources.Load<TextAsset>("gamedata");
+      string yamlString = yamlAsset.text;
     
       mechanicsManager = new MechanicsManager(yamlString);  
       DrawMap();

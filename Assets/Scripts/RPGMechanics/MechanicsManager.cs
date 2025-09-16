@@ -1,4 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
+using RPGMechanics.Inputs;
+using UnityEngine;
 using YamlDotNet.Serialization;
 
 namespace RPGMechanics
@@ -11,9 +14,24 @@ namespace RPGMechanics
         public MechanicsManager(string yaml)
         {
             var deserializer = new DeserializerBuilder()
+                .IgnoreFields()
                 .Build();
 
+            // object wm = deserializer.Deserialize(yaml);
+            //
+            // // foreach (var p in wm.GetType().GetProperties())
+            // // {
+            // //     Debug.Log(p);
+            // // }
+            
             _worldModel = deserializer.Deserialize<RpgWorldModel>(yaml);
+            
+            // foreach (var f in (IEnumerable)wm)
+            // {
+            //     Debug.Log(f.GetType());
+            // }
+            
+            
             
         }
 

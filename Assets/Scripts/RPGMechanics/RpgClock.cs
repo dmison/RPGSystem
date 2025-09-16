@@ -1,4 +1,4 @@
-namespace RPGMechanics
+namespace RPGMechanics.Inputs
 {
     public class RpgClock
     {

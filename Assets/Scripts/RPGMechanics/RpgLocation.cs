@@ -7,24 +7,16 @@ namespace RPGMechanics
         private Evaluator _mEvaluator;
         private Context _mContext;
         
-        private string _active = "false"; 
-        
         public string Id { get; set; }
         public string Name { get; set; }
 
-        public string Active
-        {
-            get => _active;
-            set { _active = value; }
-        }
-
-
-
+        public string Active { get; set; }
+        
         public bool ActiveEval
         {
             get {
                 _mEvaluator = new Evaluator();
-                InstructionBlock expression = _mEvaluator.ToExpression(_active);
+                InstructionBlock expression = _mEvaluator.ToExpression(Active);
                 _mContext = new Context(ContextErrorMode.Throw);
                 Value value = _mEvaluator.Evaluate(expression, _mContext);
                 return value.AsBool;
