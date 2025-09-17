@@ -69,5 +69,17 @@ Generate basic world of tiles based on locations & simple 3rd person controller.
 ## 11th September
 
 - [x] load yaml from file
-- [ ] spawn player in location 0
-- [ ] location prefab collider should set game state of "player location to its ID"
+
+using resource loading for convenience - preferred solution is asset bundling
+
+## 16th September
+
+- ~~[ ] spawn player in location 0~~
+- [x] location prefab collider should set game state of "player location to its ID"
+- [x] load variables into eval context
+
+## 17th September
+
+- [x] add clocks into data - no results yet
+- [x] very basic clock display for active location
+

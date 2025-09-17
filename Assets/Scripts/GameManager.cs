@@ -1,11 +1,37 @@
 using System;
 using System.Collections.Generic;
+using NUnit.Framework.Constraints;
 using RPGMechanics;
 using UnityEngine;
 using Math = System.Math;
 
 public class GameManager : MonoBehaviour
 {
+//   private boolean allowed_in_workshop = false;
+//   noticed_Progress'
+// found_clues'
+// got_materials'
+// Type: 'int'
+// Value: '0'
+  
+  
+    public static GameManager Instance { get; private set; }
+    public string PlayerLocationId { get; set; }
+    
+    private void Awake() 
+    { 
+      // If there is an instance, and it's not me, delete myself.
+      
+      if (Instance != null && Instance != this) 
+      { 
+        Destroy(this); 
+      } 
+      else 
+      { 
+        Instance = this; 
+      } 
+    }
+  
     private MechanicsManager mechanicsManager;
     [SerializeField] private GameObject locationPrefab;
     private List<GameObject> locationGos = new List<GameObject>();
@@ -58,5 +84,6 @@ public class GameManager : MonoBehaviour
       }
       
     }
+  
     
 }

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using RPGMechanics;
-using RPGMechanics.Inputs;
 using UnityEngine;
 using YamlDotNet.Serialization;
 

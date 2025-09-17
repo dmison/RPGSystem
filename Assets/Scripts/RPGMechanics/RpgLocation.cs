@@ -1,29 +1,40 @@
-using PotatoEval;
+using System.Collections.Generic;
 
 namespace RPGMechanics
 {
     public class RpgLocation
     {
-        private Evaluator _mEvaluator;
-        private Context _mContext;
+        private MechanicsManager _manager;
         
         public string Id { get; set; }
         public string Name { get; set; }
 
         public string Active { get; set; }
+        public string Text { get; set; }
         
+        private List<RpgClock> _clocks = new List<RpgClock>();
+        public List<RpgClock> Clocks  { get => _clocks; set => _clocks = value; }
+        
+        // ======================================================================== Evaluated 
         public bool ActiveEval
         {
-            get {
-                _mEvaluator = new Evaluator();
-                InstructionBlock expression = _mEvaluator.ToExpression(Active);
-                _mContext = new Context(ContextErrorMode.Throw);
-                Value value = _mEvaluator.Evaluate(expression, _mContext);
-                return value.AsBool;
+            get => _manager.Evaluate(Active).AsBool;
+        }
+
+        // ========================================================================
+
+        public void SetManager(MechanicsManager manager)
+        {
+            _manager = manager;
+            if (Clocks.Count > 0)
+            {
+                foreach (RpgClock clock in Clocks)
+                {
+                    clock.SetManager(manager);
+                }
             }
         }
 
-        public string Text { get; set; }
         
         // id: "WORKSHOP"
         // name: "Workshop"

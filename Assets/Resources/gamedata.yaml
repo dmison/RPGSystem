@@ -8,27 +8,43 @@ Variables:
   - Name: 'found_clues'
     Type: 'int'
     Value: '0'
-  - Name: 'got_materials'
+  - Name: 'research'
     Type: 'int'
     Value: '0'
 Locations:
   - Id: 'WORKSHOP'
     Name: 'Workshop'
-    Active: 'false'
+    Active: 'true'
     Text: 'This is the workshop'
+    Clocks:
+      - Id: 'NOTICED'
+        Active: '$allowed_in_workshop'
+        Segments: 8
+        Name: 'Noticed'
+        Cycle: 0
+        Progress: '$noticed_Progress'
+      - Id: 'CLUES'
+        Active: 'true'
+        Segments: 5
+        Name: 'Clues Found'
+        Cycle: 0
+        Progress: '$found_clues'        
   - Id: 'LIBRARY'
     Name: 'Library'
     Active: 'true'
     Text: 'This is the library'
+    Clocks:
+      - Id: 'RESEARCH'
+        Active: 'true'
+        Segments: 4
+        Name: 'Research'
+        Cycle: 0
+        Progress: '$research'
   - Id: 'TOWNSQUARE'
     Name: 'Town Square'
     Active: 'true'
     Text: 'This is the town square'
-  - Id: 'SCHOOL'
-    Name: 'School'
-    Active: 'false'
-    Text: 'This is the school'
   - Id: 'BACKLANE'
     Name: 'Backlane'
-    Active: 'true'
+    Active: '$found_clues > 5'
     Text: 'This is the backlane'

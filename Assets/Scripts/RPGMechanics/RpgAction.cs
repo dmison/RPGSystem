@@ -1,4 +1,4 @@
-namespace RPGMechanics.Inputs
+namespace RPGMechanics
 {
     public class RpgAction
     {
