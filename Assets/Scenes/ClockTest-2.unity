@@ -908,6 +908,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocationViewController
   clockText: {fileID: 122158965}
   locationNameText: {fileID: 1511577625}
+  clockUI: {fileID: 72314571}
 --- !u!1001 &8840671845993630502
 PrefabInstance:
   m_ObjectHideFlags: 0
