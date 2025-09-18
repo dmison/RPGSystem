@@ -83,3 +83,12 @@ using resource loading for convenience - preferred solution is asset bundling
 - [x] add clocks into data - no results yet
 - [x] very basic clock display for active location
 
+## 18th September
+
+ - [x] display more location info, with clocks being an aspect of that
+
+
+ - actions
+ - feed variables in
+ - delegates for variable changes
+ - location custom data

@@ -7,14 +7,14 @@ using UnityEngine;
 public class LocationController : MonoBehaviour
 {
     [SerializeField] private TextMeshPro locationNameLabel;
-    [SerializeField] private GameObject clockUI;
+    [SerializeField] private GameObject locationUI;
     
     private string locationId;
     private RpgLocation locationData;
 
     public void Awake()
     {
-        clockUI = GameObject.FindGameObjectWithTag("clockUI");
+        locationUI = GameObject.FindGameObjectWithTag("locationUI");
     }
 
     public void SetValues(RpgLocation data)
@@ -30,9 +30,9 @@ public class LocationController : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         GameManager.Instance.PlayerLocationId = locationId;
-        clockUI.SetActive(locationData.Clocks?.Count > 0);
-
-        clockUI.GetComponent<ClockViewController>().SetText(locationData.Clocks);
+        // locationUI.SetActive(locationData.Clocks?.Count > 0);
+        
+        locationUI.GetComponent<LocationViewController>().SetLocationData(locationData);
     }
 
 }
