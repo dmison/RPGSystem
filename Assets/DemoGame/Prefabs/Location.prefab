@@ -674,8 +674,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d2999bf2014492da48abad74a5bb338, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocationController
-  locationNameLabel: {fileID: 3656460102244721876}
-  clockUI: {fileID: 0}
+  hud: {fileID: 7000848899271068760, guid: 4e954c11b37224aa98e1003b860bf632, type: 3}
 --- !u!65 &8903784998429325690
 BoxCollider:
   m_ObjectHideFlags: 0

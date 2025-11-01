@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using YamlDotNet.Serialization;
 using PotatoEval;
 using UnityEngine;
+using RPGMechanics.Actions;
 
 
 namespace RPGMechanics
@@ -12,32 +13,43 @@ namespace RPGMechanics
         private Evaluator _mEvaluator;
         private Context _mContext;
 
-        private RpgWorldModel _worldModel;
-        public RpgWorldModel WorldModel { get => _worldModel; }
+        public RpgWorldModel WorldModel { get; }
 
+        private IRpgActionResolver ActionResolver;
+        
         private void PopulateContext()
         {
-            foreach (RpgVariable v in _worldModel.Variables)
+            foreach (string key in WorldModel.Variables.getVariableNames())
             {
-                switch (v.Type)
+                switch (WorldModel.Variables.getType(key).Name)
                 {
-                    case "int":
-                        _mContext.AddVariable(new Identifier(v.Name),  Int32.Parse(v.Value));
+                    case "Boolean":
+                        WorldModel.Variables.getValue(key, out bool newBool);
+                        _mContext.AddVariable(new Identifier(key),  newBool); 
                         break;
-                    case "boolean":
-                        _mContext.AddVariable(new Identifier(v.Name), bool.Parse(v.Value));
+                    case "Int32": 
+                        WorldModel.Variables.getValue(key, out int newInt);
+                        _mContext.AddVariable(new Identifier(key),  newInt); 
                         break;
-                }   
+                    case "String": 
+                        WorldModel.Variables.getValue(key, out string newString);
+                        _mContext.AddVariable(new Identifier(key),  newString); 
+                        break;
+                }
             }
         }
         
-        public MechanicsManager(string yaml)
+        public MechanicsManager(string yaml, IRpgActionResolver actionResolver)
         {
-            var deserializer = new DeserializerBuilder().Build();
-            _worldModel = deserializer.Deserialize<RpgWorldModel>(yaml);
+            var tc = RpgVariablesTypeConverter.Instance;
+
+            ActionResolver = actionResolver;
+            
+            var deserializer = new DeserializerBuilder().WithTypeConverter(tc).Build();
+            WorldModel = deserializer.Deserialize<RpgWorldModel>(yaml);
             _mEvaluator = new Evaluator();
             _mContext = new Context(ContextErrorMode.Throw);
-            _worldModel.SetManager(this);
+            WorldModel.SetManager(this);
             PopulateContext();
 
         }
@@ -51,13 +63,19 @@ namespace RPGMechanics
         
         public List<RpgLocation> GetLocations()
         {
-            return _worldModel.Locations;
+            return WorldModel.Locations;
         }
 
         public RpgLocation GetLocation(string Id)
         {
-            return _worldModel.Locations.Find(x => x.Id == Id);
+            return WorldModel.Locations.Find(x => x.Id == Id);
         }
-        
+
+        public void ResolveAction(string Id)
+        {
+            
+        }
     }
+
+
 }

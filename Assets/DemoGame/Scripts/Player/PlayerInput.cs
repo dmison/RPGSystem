@@ -34,8 +34,8 @@ namespace Player
 
         private void Awake()
         {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
+            // Cursor.lockState = CursorLockMode.Locked;
+            // Cursor.visible = false;
 
             _moveAction = playerControls.FindActionMap("Player").FindAction("Move");
             _moveAction.performed += ctx => _moveInput = ctx.ReadValue<Vector2>();

@@ -4,33 +4,45 @@ namespace RPGMechanics
 {
     public class RpgLocation
     {
-        private MechanicsManager _manager;
+        private MechanicsManager manager;                                                      // MECHANICS MANAGER
         
-        public string Id { get; set; }
-        public string Name { get; set; }
+        public string Id { get; set; }                                                          // ID
+        public string Name { get; set; }                                                        // NAME
 
-        public string Active { get; set; }
-        public string Text { get; set; }
+        public string Active { get; set; }                                                      // ACTIVE
+        public string Text { get; set; }                                                        // TEXT
         
-        private List<RpgClock> _clocks = new List<RpgClock>();
-        public List<RpgClock> Clocks  { get => _clocks; set => _clocks = value; }
+        private List<RpgClock> clocks = new List<RpgClock>();                                  // CLOCKS
+        public List<RpgClock> Clocks  { get => clocks; set => clocks = value; }
+        
+        private List<RpgAction> actions = new List<RpgAction>();                               // ACTIONS
+        public List<RpgAction> Actions  { get => actions; set => actions = value; }
+
+        // public List<iRpgVariable> CustomData { get; set; }
         
         // ======================================================================== Evaluated 
         public bool ActiveEval
         {
-            get => _manager.Evaluate(Active).AsBool;
+            get => manager.Evaluate(Active).AsBool;
         }
 
         // ========================================================================
 
         public void SetManager(MechanicsManager manager)
         {
-            _manager = manager;
+            this.manager = manager;
             if (Clocks.Count > 0)
             {
                 foreach (RpgClock clock in Clocks)
                 {
                     clock.SetManager(manager);
+                }
+            }
+            if (Actions.Count > 0)
+            {
+                foreach (RpgAction action in Actions)
+                {
+                    action.SetManager(manager);
                 }
             }
         }

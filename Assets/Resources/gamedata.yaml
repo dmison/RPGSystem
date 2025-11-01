@@ -1,38 +1,73 @@
 Variables:
-  - Name: 'allowed_in_workshop'
-    Type: 'boolean'
-    Value: 'true'
-  - Name: 'noticed_Progress'
-    Type: 'int'
-    Value: '0'
-  - Name: 'found_clues'
-    Type: 'int'
-    Value: '0'
-  - Name: 'research'
-    Type: 'int'
-    Value: '0'
+    allowed_in_workshop: !!bool true
+    noticed_progress: !!int 0
+    found_clues: !!int 0
+    research: !!int 0
+
 Locations:
+  - Id: 'HOME'
+    Name: 'Home'
+    Active: 'true'
+    Actions:
+      - Id: 'REST'
+        Name: 'Rest'
+        Active: 'true'    
+
   - Id: 'WORKSHOP'
     Name: 'Workshop'
     Active: 'true'
     Text: 'This is the workshop'
+    Actions:
+      - Id: 'SEARCHING'
+        Name: 'Search for clues'
+        Active: '$allowed_in_workshop'
+        Requirements:
+          - Name: 'skill_investigate'
+            Type: 'bool'
+            Value: 'true' 
+      - Id: 'REPAIR'
+        Name: 'Repair Item'
+        Active: '$allowed_in_workshop'
     Clocks:
       - Id: 'NOTICED'
         Active: '$allowed_in_workshop'
         Segments: 8
         Name: 'Noticed'
         Cycle: 0
-        Progress: '$noticed_Progress'
+        Progress: '$noticed_progress'
       - Id: 'CLUES'
         Active: 'true'
         Segments: 5
         Name: 'Clues Found'
         Cycle: 0
-        Progress: '$found_clues'        
+        Progress: '$found_clues'   
+        
   - Id: 'LIBRARY'
     Name: 'Library'
     Active: 'true'
     Text: 'This is the library'
+    Actions:
+      - Id: 'RESEARCHING'
+        Name: 'Research Topic'
+        Active: 'true'
+        Results:
+          Success:
+            Text: "You found a lot of good info"
+            Steps:
+              - Set: 'found_secret'
+                Value: 'found_secret+2'
+          Mixed:
+            Text: "You found something interesting, but drew a little attention."
+            Steps:
+              - Set: 'found_secret'
+                Value: 'found_secret+1'
+              - Set: 'noticed_Progress'
+                Value: 'noticed_Progress+1'
+          Fail:
+            Text: "You didn't find anything of value, but you are drawing a lot of attention to yourself."
+            Steps:
+              - Set: 'noticed_Progress'
+                Value: 'noticed_Progress+2'
     Clocks:
       - Id: 'RESEARCH'
         Active: 'true'
@@ -40,10 +75,12 @@ Locations:
         Name: 'Research'
         Cycle: 0
         Progress: '$research'
+
   - Id: 'TOWNSQUARE'
     Name: 'Town Square'
     Active: 'true'
     Text: 'This is the town square'
+
   - Id: 'BACKLANE'
     Name: 'Backlane'
     Active: '$found_clues > 5'

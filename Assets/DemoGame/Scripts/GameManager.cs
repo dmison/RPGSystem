@@ -7,13 +7,6 @@ using Math = System.Math;
 
 public class GameManager : MonoBehaviour
 {
-//   private boolean allowed_in_workshop = false;
-//   noticed_Progress'
-// found_clues'
-// got_materials'
-// Type: 'int'
-// Value: '0'
-  
   
     public static GameManager Instance { get; private set; }
     public string PlayerLocationId { get; set; }
@@ -39,21 +32,21 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
       
-      TextAsset yamlAsset = Resources.Load<TextAsset>("gamedata");
-      string yamlString = yamlAsset.text;
+      var yamlAsset = Resources.Load<TextAsset>("gamedata");
+      var yamlString = yamlAsset.text;
     
-      mechanicsManager = new MechanicsManager(yamlString);  
+      mechanicsManager = new MechanicsManager(yamlString, new GameActionResolver());  
       DrawMap();
       UpdateMap();
     }
 
     private void UpdateMap()
     {
-      List<RpgLocation> locations = mechanicsManager.GetLocations();
-      int index = 0;
-      foreach (GameObject l in locationGos)
+      var locations = mechanicsManager.GetLocations();
+      var index = 0;
+      foreach (var l in locationGos)
       {
-        LocationController lc = l.GetComponent<LocationController>();
+        var lc = l.GetComponent<LocationController>();
         lc.SetValues(locations[index]);
         index++;
       }
@@ -61,7 +54,7 @@ public class GameManager : MonoBehaviour
     
     private void DrawMap()
     {
-      List<RpgLocation> locations = mechanicsManager.GetLocations();
+      var locations = mechanicsManager.GetLocations();
       
       // determine width
       // this feels ridiculous
@@ -73,10 +66,10 @@ public class GameManager : MonoBehaviour
           );
       
       // loop & instance prefabs
-      int xPos = 0;
-      int zPos = 0;
+      var xPos = 0;
+      var zPos = 0;
       
-      for(int i = 0; i < locations.Count; i++)
+      for(var i = 0; i < locations.Count; i++)
       {
         locationGos.Add(Instantiate(locationPrefab, new Vector3(5*xPos, 0, 5*zPos), Quaternion.identity));
         zPos = xPos == gridWidth - 1 ? zPos + 1 : zPos;

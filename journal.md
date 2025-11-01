@@ -86,9 +86,25 @@ using resource loading for convenience - preferred solution is asset bundling
 ## 18th September
 
  - [x] display more location info, with clocks being an aspect of that
+ - [ ] display actions
 
+### presentation
+
+ - reading in yaml via Resources - AssetBundles would be preferred but more work
+ - using Eval prefixing instead of TypeConvertors in YamlDotNet
+ - configured variables injected into Evalulator context
+ - locations + clocks, just basic
+ - demo game
+   - generated content in scene from data - location prefabs
+   - 
+
+ - additional: custom data in location
+
+todo:
 
  - actions
  - feed variables in
  - delegates for variable changes
  - location custom data
+ - cycling for clocks
+ - 
